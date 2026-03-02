@@ -1,0 +1,365 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    background: #fff;
+}
+
+.container {
+    width: 1100px;
+    margin: auto;
+}
+
+.header {
+    padding: 20px 0;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 22px;
+    color: #4CAF50;
+}
+
+.btn {
+    background: #4CAF50;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #43a047;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 0;
+}
+
+.hero-text h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    margin-bottom: 25px;
+    color: #777;
+}
+
+.hero img {
+    width: 450px;
+}
+
+.why {
+    text-align: center;
+    padding: 60px 0;
+    background: #f9f9f9;
+}
+
+.features {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.feature {
+    width: 30%;
+}
+
+.feature img {
+    width: 60px;
+    margin-bottom: 15px;
+}
+
+.about, .fresh, .chef {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 0;
+}
+
+.about img,
+.fresh img,
+.chef img {
+    width: 400px;
+}
+
+.special {
+    padding: 60px 0;
+    text-align: center;
+    background: #f9f9f9;
+}
+
+.dishes {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.dish img {
+    width: 200px;
+    border-radius: 50%;
+}
+
+.testimonials {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.reviews {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.review {
+    width: 45%;
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.newsletter {
+    background: #4CAF50;
+    color: #fff;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.newsletter input {
+    padding: 12px;
+    width: 250px;
+    border-radius: 30px;
+    border: none;
+    margin-right: 10px;
+}
+
+.footer {
+    padding: 20px 0;
+    text-align: center;
+    background: #4CAF50;
+    font-size: 14px;
+}
+.why {
+    text-align: center;
+    padding: 80px 0;
+    background: #f9f9f9;
+}
+
+.features {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+}
+
+.feature {
+    width: 30%;
+}
+
+.feature img {
+    width: 60px;
+    margin-bottom: 15px;
+}
+
+.number {
+    margin-top: 20px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #000000;
+}
+.about,
+.fresh,
+.chef {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 0;
+}
+
+.reverse {
+    flex-direction: row-reverse;
+}
+
+.green-text {
+    color: green;
+}
+
+/* ===== БУРГЕР И АДАПТИВ ===== */
+
+/* Бургер всегда виден */
+.burger {
+    display: flex !important; 
+    flex-direction: column;
+    cursor: pointer;
+    gap: 6px;
+    z-index: 101;
+}
+
+.burger span {
+    width: 30px;
+    height: 3px;
+    background-color: #333;
+    transition: all 0.3s;
+    border-radius: 3px;
+}
+
+/* Анимация бургера */
+.burger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Меню по умолчанию скрыто */
+.nav-menu {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+
+/* Показываем меню когда активен бургер */
+.nav-menu.active {
+    display: flex !important;
+}
+
+/* Стили для ссылок в меню */
+.nav-menu a {
+    margin: 10px 0;
+    padding: 10px 0;
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.nav-menu a:last-child {
+    border-bottom: none;
+}
+
+/* Кнопка в шапке тоже скрыта на мобилках */
+.nav > .btn {
+    display: none;
+}
+
+/* ===== АДАПТИВ ДЛЯ КОНТЕНТА ===== */
+@media (max-width: 1100px) {
+    .container {
+        width: 95%;
+        padding: 0 15px;
+    }
+    
+    .hero img,
+    .about img,
+    .fresh img,
+    .chef img {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero,
+    .about,
+    .fresh,
+    .chef {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 0;
+    }
+    
+    .hero-text,
+    .about-text,
+    .fresh-text,
+    .chef-text {
+        margin-bottom: 30px;
+    }
+    
+    .hero-text h1 {
+        font-size: 32px;
+    }
+    
+    .features,
+    .dishes,
+    .reviews {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+    
+    .feature,
+    .dish,
+    .review {
+        width: 100%;
+        max-width: 350px;
+    }
+    
+    .dish img {
+        width: 150px;
+    }
+    
+    .reverse {
+        flex-direction: column;
+    }
+    
+    .newsletter input {
+        width: 200px;
+        margin-bottom: 10px;
+        margin-right: 0;
+    }
+    
+    .newsletter button {
+        width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 28px;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+    }
+    
+    .feature,
+    .dish,
+    .review {
+        max-width: 100%;
+    }
+}
